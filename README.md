@@ -28,3 +28,13 @@ A página ficará em: `https://nelson325-cyber.github.io/boxgiro-tv-facil/`
 Os ficheiros de media (imagens, vídeo e `apk.json`) devem ser carregados manualmente via interface do GitHub (**Add file → Upload files**) ou com `git push` local.
 
 Depois de carregar todos os ficheiros, ative o GitHub Pages para publicar o site.
+
+## Configuração (no início do `<script>` do `index.html`)
+
+```js
+const BG = { checkoutBox: '', checkoutLauncher: '', metaPixel: '', ga4: '' };
+```
+
+- `checkoutBox` / `checkoutLauncher`: link de pagamento online (Stripe, SumUp, loja). Vazio = a compra segue pelo WhatsApp.
+- `metaPixel`: ID do Meta Pixel. `ga4`: ID do Google Analytics 4 (G-XXXXXXX). Vazios = nada é carregado.
+- Eventos enviados: `view_item` (ViewContent), `cta_click`, `begin_checkout` (InitiateCheckout), `contact` (Contact), `compat_check`, `video_play`, `launcher_unlock`, `launcher_download`.

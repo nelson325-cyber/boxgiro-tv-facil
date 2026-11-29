@@ -3,372 +3,565 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BoxGiro · TV fácil</title>
-<meta name="description" content="BoxGiro: a televisão fácil para os seus pais. Box configurada com seis botões grandes, fotos da família na TV, rádios, jogos e ajuda à distância. 55€, paga na entrega.">
+<title>BoxGiro · A sua televisão. À sua maneira.</title>
+<meta name="description" content="BoxGiro: uma experiência Android com software próprio. Organize aplicações, jogos, música e fotos num ecrã simples. BoxGiro Box configurada por 55€ ou launcher para a sua Android Box por 18€.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://boxgiro.pt/">
-<meta property="og:title" content="BoxGiro · A televisão fácil para os seus pais">
-<meta property="og:description" content="Box configurada + player ilimitado por 55€. Paga na entrega, 30 dias para devolver. Só o launcher: 18€.">
+<meta property="og:title" content="BoxGiro · A sua televisão. À sua maneira.">
+<meta property="og:description" content="Uma experiência Android mais simples, organizada e personalizável. BoxGiro Box por 55€ · Launcher por 18€.">
 <meta property="og:image" content="https://boxgiro.pt/thumb.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_PT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0F1B2D">
+<meta name="theme-color" content="#0B0D0C">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="ecras/inicio.jpg">
 <style>
-/* VOICE: caloroso e direto, fala com quem compra para os pais e para os avós.
-   IDEA: a caixa pronta a ligar, com o ecrã principal do BoxGiro e o foco amarelo.
-   PICTURE: a box, o comando e a TV com o ecrã real; logo a seguir o vídeo.
-   COLOUR and TYPE: azul-noite da app, amarelo do foco, as seis cores das teclas; Atkinson Hyperlegible.
-   LAYOUT: produto e preço no primeiro ecrã, vídeo logo abaixo, compra sempre no WhatsApp. */
-:root{color-scheme:light dark;--navy:#0F1B2D;--deep:#08111E;--surf:#18263B;--line:#2B3C57;--y:#FFD23F;--ink:#FFF8EC;--muted:#C2CCDA;--paper:#FFFFFF;--dark:#0F1B2D;--wa:#1FA855;--blue:#2457C5;--amber:#A16207;--green:#157A43;--purple:#6D3FD8;--teal:#0E7490;--red:#B4232A}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: marca de software, calma e confiante; frases curtas, sem exageros.
+   IDEA: o próprio ecrã do launcher é o produto; a TV mostra os ecrãs reais a rodar.
+   PICTURE: uma TV com o launcher em funcionamento no topo; depois a comparação com o Android habitual.
+   COLOUR and TYPE: preto e grafite, um verde como acento; Atkinson Hyperlegible, a letra do próprio launcher.
+   LAYOUT: dois percursos (Box / Launcher) visíveis desde a primeira dobra; secções em faixas largas. */
+:root{color-scheme:dark;--bg:#0B0D0C;--g1:#121514;--g2:#191D1B;--g3:#222724;--line:#2C332F;--ink:#F1F4F2;--muted:#A6B0AB;--acc:#39D17F;--acc2:#2BB56A;--acc-ink:#04170B;--paper:#F3F5F4;--pink:#101412;--pmuted:#4B5651}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
 a{color:inherit}
 img,video{display:block;max-width:100%;height:auto}
-.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
-h1{font-size:clamp(34px,4.6vw,54px)}
-h2{font-size:clamp(30px,3.6vw,44px)}
-h3{font-size:22px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{line-height:1.06;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.2vw,68px)}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:21px;line-height:1.2}
 p{margin:0}
-.lead{font-size:clamp(18px,1.8vw,20px);color:var(--muted);max-width:62ch}
+.lead{font-size:clamp(18px,1.7vw,20px);color:var(--muted);max-width:60ch}
 .small{font-size:15px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:999px;font:700 18px 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;border:3px solid transparent;cursor:pointer;text-align:center}
-.btn:focus-visible,input:focus-visible,.navbtn:focus-visible,summary:focus-visible{outline:4px solid var(--y);outline-offset:3px}
-.btn.y{background:var(--y);color:var(--navy)}
-.btn.wa{background:var(--wa);color:#fff}
-.btn.o{border-color:currentColor;background:transparent}
-.btn.n{background:var(--navy);color:var(--ink)}
-.btn.big{min-height:62px;font-size:20px;width:100%}
-.btn svg{width:24px;height:24px;flex:none}
-/* topo */
-header{position:sticky;top:0;z-index:10;background:rgba(15,27,45,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font:700 26px 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;letter-spacing:-.5px}
-.logo .mark{width:42px;height:42px;border-radius:11px;background:var(--deep);box-shadow:0 0 0 2px var(--line);display:grid;place-items:center}
-.logo b{color:var(--y)}
-.links{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
-.links a{text-decoration:none;color:var(--muted);font-weight:700}
-.links a:hover{color:var(--ink)}
-.nav .btn{min-height:44px;padding:8px 18px;font-size:16px}
-@media(max-width:900px){.links{display:none}.nav .btn{margin-left:auto}}
-/* produto */
-.hero{background:radial-gradient(90% 80% at 30% 10%,#1B3360 0%,var(--navy) 62%)}
-.prod{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.prod h1{margin-bottom:14px}
-.pic{position:relative}
-.pic img{width:100%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
-.tag{position:absolute;left:50%;bottom:1%;translate:-50% 0;background:var(--y);color:var(--navy);font-weight:700;padding:8px 16px;border-radius:999px;font-size:16px;transform:rotate(-4deg);box-shadow:0 10px 20px rgba(0,0,0,.3)}
-.buybox{background:var(--surf);border:2px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px)}
-.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
-.price strong{font-size:clamp(64px,8vw,88px);line-height:1;color:var(--y);letter-spacing:-2px}
-.price span{font-weight:700;font-size:18px}
-.pay{list-style:none;padding:0;margin:20px 0 22px;display:grid;gap:12px}
-.pay li{display:flex;gap:12px;align-items:center;font-size:17px}
-.pay svg{width:28px;height:28px;flex:none;color:var(--y)}
-.incl{margin-top:16px;font-size:15px;color:var(--muted)}
-.alt{display:block;margin-top:16px;text-align:center;font-weight:700;color:var(--y)}
-@media(max-width:860px){.prod{grid-template-columns:minmax(0,1fr);gap:20px}.prod .intro{display:contents}.prod h1{order:1;margin:0}.prod .lead{order:2}.pic{order:3;margin-top:14px}.prod .buybox{order:4;margin-top:4px!important}}
-/* garantias */
-.trust{background:var(--y);color:var(--navy);padding:16px max(5vw,16px)}
-.trustrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px}
-.trustrow div{display:flex;align-items:center;gap:10px;font-size:17px}
-.trustrow svg{width:28px;height:28px;flex:none}
-@media(max-width:700px){.trustrow{grid-template-columns:repeat(2,minmax(0,1fr))}.trustrow div{font-size:15px}}
-.calm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.calm div{background:var(--navy);border:2px solid var(--line);border-radius:22px;padding:24px}
-.calm p{color:var(--muted);margin-top:10px;font-size:16px}
-@media(max-width:860px){.calm{grid-template-columns:minmax(0,1fr)}}
-/* vídeo */
-.vid{background:var(--deep);text-align:center}
-.vid .lead{margin:12px auto 0}
-.phone{position:relative;width:min(84vw,340px);margin:32px auto 0;background:#0A0A0C;border-radius:42px;padding:11px;box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 2px #3a3a40}
-.phone video{width:100%;aspect-ratio:9/16;border-radius:32px;background:#000;object-fit:cover}
-.vid .cta{max-width:420px;margin:30px auto 0}
-/* teclas */
-.paper{background:var(--paper);color:var(--dark)}
-.paper .lead{color:#44546B}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:34px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tile{border-radius:26px;padding:26px 26px 28px;color:#fff;display:flex;flex-direction:column;gap:10px;min-height:240px;box-shadow:0 14px 28px rgba(15,27,45,.16)}
-.tile .ic{width:46px;height:46px;margin-bottom:auto}
-.tile h3{margin-top:26px}
-.tile p{color:#F2F5FB;font-size:16px}
-.tile.focus{outline:6px solid var(--y);outline-offset:4px}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}}
-.easy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:42px;padding-top:32px;border-top:2px solid #E3E8F0}
-.easy div{font-size:16px;color:#33445C}
-.easy b{display:block;font-size:19px;color:var(--dark);margin-bottom:4px}
-@media(max-width:900px){.easy{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.easy{grid-template-columns:minmax(0,1fr)}}
-/* ecrãs */
-.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
-.shots figure{flex:0 0 min(78vw,600px);margin:0;scroll-snap-align:start}
-.shots img{border-radius:16px;border:2px solid var(--line);aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--surf)}
-.shots figcaption{margin-top:12px;font-weight:700;font-size:18px}
-.shots figcaption span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
-.ctrl{display:flex;gap:12px}
-.navbtn{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--surf);color:var(--ink);font-size:24px;cursor:pointer}
-.navbtn:hover{border-color:var(--y)}
-/* como comprar */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
-.steps div{display:flex;gap:14px;align-items:flex-start}
-.steps div:before{counter-increment:s;content:counter(s);flex:none;width:46px;height:46px;border-radius:50%;background:var(--y);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:22px}
-.steps b{display:block;font-size:19px}
-.steps span{color:var(--muted);font-size:16px}
-@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-.center{text-align:center;margin-top:36px}
-.center .btn{min-width:min(100%,380px)}
-/* só o launcher */
-.yel{background:var(--y);color:var(--navy)}
-.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:start}
-.dl .lead{color:#3A3110;margin-top:14px}
-.dl ul{margin:18px 0 24px;padding-left:22px;font-size:17px}
-.dl li{margin:6px 0}
-.box{background:var(--navy);color:var(--ink);border-radius:28px;padding:clamp(22px,4vw,36px);box-shadow:0 30px 60px rgba(15,27,45,.35)}
-.box h3{margin-bottom:8px}
-.box label{display:block;font-weight:700;font-size:18px;margin:18px 0 10px}
+.acc{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:14px;font:700 17px 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;text-align:center;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.navbtn:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn.p{background:var(--acc);color:var(--acc-ink)}
+.btn.p:hover{background:#4BE08F}
+.btn.s{border-color:var(--line);background:var(--g2);color:var(--ink)}
+.btn.s:hover{border-color:var(--acc)}
+.btn.w{width:100%}
+.btn svg{width:22px;height:22px;flex:none}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-.row input{flex:1 1 220px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--deep);color:var(--ink);font:700 19px 'Atkinson Hyperlegible',monospace;padding:10px 16px;letter-spacing:1px;text-transform:uppercase}
-#estado{min-height:26px;margin-top:14px;font-size:16px;color:var(--muted)}
-#estado.bad{color:#FF8A80}#estado.good{color:#7BE3A8}
-#pronto{display:none;margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}
-#pronto ol{margin:14px 0 0;padding-left:22px;color:var(--muted);font-size:16px}
-@media(max-width:860px){.dl{grid-template-columns:minmax(0,1fr)}}
-/* perguntas */
-.faq{max-width:860px}
-details{border-bottom:2px solid #E3E8F0;padding:18px 0}
-summary{cursor:pointer;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+';font-size:26px;line-height:1;color:var(--blue)}
-details[open] summary:after{content:'–'}
-details p{margin-top:10px;color:#33445C}
-/* revendedores */
-.rev{background:linear-gradient(160deg,#13284A,var(--deep))}
-.revgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.who{display:grid;gap:14px;margin-top:24px}
-.who div{background:var(--surf);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
-.who b{display:block;font-size:19px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,44px)}
+.head .lead{max-width:52ch}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,12,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;padding:10px max(5vw,18px);max-width:1300px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px 'Atkinson Hyperlegible',system-ui,sans-serif;text-decoration:none;letter-spacing:-.3px}
+.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--g2);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.logo b{color:var(--acc)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;color:var(--muted);font-weight:700;font-size:16px}
+.links a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:8px 16px;font-size:15px}
+@media(max-width:940px){.links{display:none}.nav .btn{margin-left:auto}}
+/* herói */
+.hero{padding-top:clamp(36px,6vw,72px);background:radial-gradient(70% 60% at 75% 30%,rgba(57,209,127,.13),transparent 70%),var(--bg)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero .lead{margin-top:20px}
+.hero .row{margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:15px;color:var(--muted)}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts span:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.tv{position:relative;background:linear-gradient(180deg,#2A2E2C,#0A0B0B);border-radius:20px;padding:12px;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 1px #3A403D}
+.screen{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#0F1B2D}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:fade 16s infinite}
+.screen img:nth-child(1){animation-delay:0s}.screen img:nth-child(2){animation-delay:4s}.screen img:nth-child(3){animation-delay:8s}.screen img:nth-child(4){animation-delay:12s}
+@keyframes fade{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.screen img:nth-child(1){opacity:1}}
+.tvstand{width:30%;height:26px;margin:0 auto;background:linear-gradient(180deg,#1A1D1C,#0A0B0B);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+.cap{margin-top:14px;text-align:center;font-size:14px;color:var(--muted)}
+@media(max-width:860px){.herogrid{grid-template-columns:minmax(0,1fr)}.hero .pic{order:2}.hero .row .btn{flex:1 1 100%}}
+/* o que é */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.cmp figure{margin:0;background:var(--g1);border:1px solid var(--line);border-radius:20px;padding:18px}
+.cmp figcaption{margin-top:14px}
+.cmp figcaption b{display:block;font-size:19px}
+.cmp figcaption span{font-size:15px;color:var(--muted)}
+.fake{aspect-ratio:16/9;border-radius:8px;background:#1b1f24;padding:4% 4% 0;display:grid;grid-template-rows:auto 1fr;gap:5%;overflow:hidden}
+.fake .bar{display:flex;gap:4%;align-items:center}
+.fake .bar i{display:block;height:7px;border-radius:4px;background:#3a4048}
+.fake .apps{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-content:start}
+.fake .apps i{aspect-ratio:16/10;border-radius:5px;background:#2b3138}
+.fake .apps i:nth-child(3n){background:#353c45}.fake .apps i:nth-child(5n){background:#29323d}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--g3);color:var(--muted);margin-left:6px;vertical-align:middle;font-weight:400}
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.points div{background:var(--g1);border:1px solid var(--line);border-radius:16px;padding:18px}
+.points b{display:block;font-size:17px;margin-bottom:4px}
+.points span{font-size:15px;color:var(--muted)}
+@media(max-width:860px){.cmp{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.points{grid-template-columns:minmax(0,1fr)}}
+/* funcionalidades */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--g1);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:1px solid var(--line)}
+.card .in{padding:20px 22px 22px}
+.card p{margin-top:8px;color:var(--muted);font-size:16px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:rgba(57,209,127,.12);color:var(--acc);display:grid;place-items:center;margin-bottom:14px}
+.card .ic svg{width:26px;height:26px}
+.card.txt{justify-content:flex-start}
+@media(max-width:940px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat{grid-template-columns:minmax(0,1fr)}}
+/* duas formas */
+.offers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.offer{background:var(--g1);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column}
+.offer.main{border-color:rgba(57,209,127,.5);box-shadow:0 0 0 1px rgba(57,209,127,.25),0 30px 60px rgba(0,0,0,.35)}
+.offer .kind{font-weight:700;color:var(--acc);font-size:15px}
+.offer h3{font-size:clamp(24px,2.6vw,30px);margin-top:6px}
+.offer .sub{color:var(--muted);margin-top:8px}
+.offer img{margin:18px 0 6px;border-radius:14px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:16px 0 4px}
+.price strong{font-size:clamp(52px,6vw,68px);line-height:1;letter-spacing:-2px}
+.price span{color:var(--muted);font-size:16px}
+.list{list-style:none;padding:0;margin:14px 0 22px;display:grid;gap:9px}
+.list li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.list li:before{content:'';flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(57,209,127,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2339D17F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px;margin:4px 0 18px;padding:14px 16px;border-radius:14px;background:var(--g2)}
+.specs dt{color:var(--muted)}.specs dd{margin:0}
+.offer .cta{margin-top:auto;display:grid;gap:10px}
+.offer .note{font-size:14px;color:var(--muted);text-align:center}
+@media(max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}}
+/* demonstração */
+.demo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.phone{width:min(82vw,330px);margin:0 auto;background:#060707;border-radius:40px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 1px #333}
+.phone video{width:100%;aspect-ratio:9/16;border-radius:31px;background:#000;object-fit:cover}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.shots figure{flex:0 0 min(76vw,460px);margin:0;scroll-snap-align:start}
+.shots img{border-radius:12px;border:1px solid var(--line);aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--g2)}
+.shots figcaption{margin-top:10px;font-weight:700}
+.shots figcaption span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.ctrl{display:flex;gap:10px;margin-top:8px}
+.navbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--g2);color:var(--ink);font-size:22px;cursor:pointer}
+.navbtn:hover{border-color:var(--acc)}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+/* para quem */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.who div{border-top:2px solid var(--acc);padding-top:16px}
+.who b{display:block;font-size:19px;margin-bottom:6px}
 .who span{color:var(--muted);font-size:16px}
-.rev .steps{grid-template-columns:minmax(0,1fr);gap:22px}
-.rev .note{margin-top:22px;font-size:15px;color:var(--muted)}
-@media(max-width:860px){.revgrid{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--deep);color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px}
+@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.who{grid-template-columns:minmax(0,1fr)}}
+/* launcher detalhe */
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.panel{background:var(--g1);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,30px)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+.steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:15px}
+label{display:block;font-weight:700;font-size:16px;margin:14px 0 8px}
+input[type=text],select{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 16px 'Atkinson Hyperlegible',system-ui,sans-serif;padding:10px 14px}
+#compatMsg{min-height:24px;margin:14px 0;font-size:15px;color:var(--muted)}
+#compatMsg.ok{color:#7BE3A8}#compatMsg.bad{color:#FF9B8F}
+.code{letter-spacing:1px;text-transform:uppercase;font-weight:700}
+#estado{min-height:24px;margin-top:12px;font-size:15px;color:var(--muted)}
+#estado.bad{color:#FF9B8F}#estado.good{color:#7BE3A8}
+#pronto{display:none;margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+#pronto ol{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+details.dl{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+details.dl summary{cursor:pointer;font-weight:700;list-style:none}
+details.dl summary::-webkit-details-marker{display:none}
+details.dl summary:after{content:' +';color:var(--acc)}
+details.dl[open] summary:after{content:' –'}
+@media(max-width:860px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+/* assistência */
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.help .panel h3{margin-bottom:8px}
+.help .panel p{color:var(--muted);font-size:16px}
+@media(max-width:860px){.help{grid-template-columns:minmax(0,1fr)}}
+/* confiança */
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.trust div{background:var(--g1);padding:22px}
+.trust b{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:6px}
+.trust b svg{width:24px;height:24px;color:var(--acc);flex:none}
+.trust span{color:var(--muted);font-size:15px}
+@media(max-width:860px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.trust{grid-template-columns:minmax(0,1fr)}}
+/* perguntas */
+.paper{background:var(--paper);color:var(--pink);color-scheme:light}
+.paper .lead{color:var(--pmuted)}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid #D9DFDC;padding:18px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';font-size:24px;line-height:1;color:var(--acc2)}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin-top:10px;color:#34403A}
+/* final */
+.final{text-align:center;background:radial-gradient(60% 80% at 50% 100%,rgba(57,209,127,.16),transparent 70%),var(--bg)}
+.final .row{justify-content:center;margin-top:28px}
+.rev{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;background:var(--g1);border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+.rev p{color:var(--muted);max-width:62ch;font-size:16px;margin-top:4px}
+footer{background:#070808;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px}
 footer b{color:var(--ink)}
+footer a{color:var(--ink)}
 @media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
-/* botão fixo no telemóvel */
-.sticky{display:none}
-@media(max-width:700px){.sticky{display:flex;font-size:17px;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.45)}body{padding-bottom:84px}}
+/* barra fixa no telemóvel */
+.mbar{display:none}
+@media(max-width:700px){.mbar{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;padding:8px;border-radius:18px;background:rgba(18,21,20,.94);backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.5)}.mbar .btn{min-height:46px;font-size:15px;padding:8px 10px}body{padding-bottom:84px}}
 </style>
 </head>
 <body>
 <header><nav class="nav" aria-label="Principal">
-  <a class="logo" href="#topo"><span class="mark"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4,4h16a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2H4a2,2 0 0 1 -2,-2V6a2,2 0 0 1 2,-2z" fill="none" stroke="#FFD23F" stroke-width="2"/><path d="M10,8.2l5,2.8 -5,2.8z" fill="#FFF8EC"/><path d="M8,21h8" stroke="#FFD23F" stroke-width="2" stroke-linecap="round"/></svg></span><span>Box<b>Giro</b></span></a>
-  <div class="links"><a href="#video">Vídeo</a><a href="#funcoes">Funções</a><a href="#comprar">Comprar</a><a href="#launcher">Só o launcher</a><a href="#revendedores">Revendedores</a></div>
-  <a class="btn wa" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2055%E2%82%AC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Comprar</a>
+  <a class="logo" href="#topo" aria-label="BoxGiro, início"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4,4h16a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2H4a2,2 0 0 1 -2,-2V6a2,2 0 0 1 2,-2z" fill="none" stroke="#39D17F" stroke-width="2"/><path d="M10,8.2l5,2.8 -5,2.8z" fill="#F1F4F2"/><path d="M8,21h8" stroke="#39D17F" stroke-width="2" stroke-linecap="round"/></svg></span><span>Box<b>Giro</b></span></a>
+  <div class="links"><a href="#experiencia">Experiência</a><a href="#funcionalidades">Funcionalidades</a><a href="#box">Box</a><a href="#launcher">Launcher</a><a href="#assistencia">Assistência</a><a href="#perguntas">Perguntas</a></div>
+  <a class="btn p" href="#escolher" data-track="nav_escolher">Escolher</a>
 </nav></header>
 
+<main>
+<!-- 1. HERÓI -->
 <section class="band hero" id="topo">
-  <div class="wrap prod">
-    <div class="pic"><img src="produto.webp" alt="Box BoxGiro com comando, ligada a uma TV que mostra o ecrã principal com seis botões grandes" width="1600" height="1120"><span class="tag">Já configurada</span></div>
-    <div class="intro">
-      <h1>Ofereça aos seus pais uma televisão fácil</h1>
-      <p class="lead">As fotos dos netos na TV, as rádios, jogos e ajuda à distância, numa box que chega pronta a usar. Seis botões grandes, tudo com as setas e o OK.</p>
-      <div class="buybox" style="margin-top:24px">
-        <p class="small" style="font-weight:700;color:var(--ink)">Box BoxGiro configurada + player ilimitado</p>
-        <div class="price"><strong>55€</strong><span>com comando</span></div>
-        <ul class="pay">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h13v11H1zM14 8h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span><b>Paga na entrega</b>, à cobrança, ao carteiro</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg><span>Ou cartão <b>em até 4 vezes</b> ou <b>Klarna</b></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span><b>30 dias para devolver</b> se não se adaptarem</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>Garantia de 3 anos</b>, com fatura</span></li>
-        </ul>
-        <a class="btn wa big" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2055%E2%82%AC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Comprar pelo WhatsApp</a>
-        <p class="incl">Prefere falar com uma pessoa? Ligue <b>938 183 800</b>.</p>
-        <a class="alt" href="#launcher">Já tem box? Só o launcher por 18€</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="trust" aria-label="Garantias">
-  <div class="wrap trustrow">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span><b>30 dias</b> para devolver</span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>3 anos</b> de garantia</span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h13v11H1zM14 8h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg><span><b>Paga</b> na entrega</span></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><b>Ajuda</b> por telefone</span></div>
-  </div>
-</section>
-
-<section class="band vid" id="video">
-  <div class="wrap">
-    <h2>Veja como funciona em 1 minuto</h2>
-    <p class="lead">Players, fotos da família no ecrã, rádios, jogos, perguntas com a voz e ajuda à distância.</p>
-    <div class="phone"><video src="boxgiro.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Vídeo de apresentação do BoxGiro"></video></div>
-    <div class="cta"><a class="btn wa big" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2055%E2%82%AC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Quero a minha BoxGiro · 55€</a><p class="small" style="margin-top:12px">Paga na entrega · Cartão em até 4x · Klarna · 30 dias para devolver</p></div>
-  </div>
-</section>
-
-<section class="band" id="calma" style="background:var(--surf)">
-  <div class="wrap">
-    <h2 style="margin-bottom:28px">Sem complicar a vida aos seus pais</h2>
-    <div class="calm">
-      <div><h3>A box da MEO fica igual</h3><p>Os canais continuam como sempre. O BoxGiro liga-se a outra entrada HDMI da TV e explicamos por telefone como passar de uma para a outra.</p></div>
-      <div><h3>Ajuda à distância com quem escolher</h3><p>Só liga quando alguém em casa aceita no ecrã. Se preferir, fica só para a família, ou desligada.</p></div>
-      <div><h3>As fotos dos netos na TV</h3><p>A família envia fotos do telemóvel, pelo Wi-Fi da casa, e elas passam como porta-retrato quando a TV está parada.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band paper" id="funcoes">
-  <div class="wrap">
-    <div class="head"><h2>Tudo o que precisa, em seis botões</h2><p class="lead">É exatamente o que aparece na TV. Escolhe com as setas, carrega OK, e o botão Casa volta sempre aqui.</p></div>
-    <div class="tiles">
-      <div class="tile focus" style="background:var(--blue)"><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%"><path d="M4,4h16a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2H4a2,2 0 0 1 -2,-2V6a2,2 0 0 1 2,-2z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10,8.2l5,2.8 -5,2.8z" fill="#FFFFFF"/><path d="M8,21h8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Players</h3><p>O player ilimitado e os outros players de vídeo da box, arrumados num só sítio. Um botão, e abre o que quiser.</p></div>
-      <div class="tile" style="background:var(--amber)"><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%"><path d="M5,3h14a2,2 0 0,1 2,2v14a2,2 0 0,1 -2,2h-14a2,2 0 0,1 -2,-2v-14a2,2 0 0,1 2,-2z" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M7,8.5a1.5,1.5 0 1,0 3,0a1.5,1.5 0 1,0 -3,0" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M21,15l-5,-5L5,21" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Fotos e papel de parede</h3><p>Aponte a câmara do telemóvel ao código da TV e escolha as fotos. Passam como porta-retrato quando a TV fica parada.</p></div>
-      <div class="tile" style="background:var(--green)"><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%"><path d="M6,3h12a3,3 0 0,1 3,3v12a3,3 0 0,1 -3,3h-12a3,3 0 0,1 -3,-3v-12a3,3 0 0,1 3,-3z" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.8,8a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" fill="#FFFFFF"/><path d="M14.8,8a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" fill="#FFFFFF"/><path d="M10.8,12a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" fill="#FFFFFF"/><path d="M6.8,16a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" fill="#FFFFFF"/><path d="M14.8,16a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" fill="#FFFFFF"/></svg></div><h3>Jogos</h3><p>Paciência, Damas, Dominó, Sudoku, Blocos e Bola e Tijolos. Só com o comando, e o recorde fica guardado.</p></div>
-      <div class="tile" style="background:var(--purple)"><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%"><path d="M12,2a3,3 0 0,1 3,3v6a3,3 0 0,1 -6,0v-6a3,3 0 0,1 3,-3z" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5,11a7,7 0 0,0 14,0M12,18v4M8,22h8" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Perguntar</h3><p>Pergunte com a voz: os jogos de hoje, uma receita de bacalhau à Brás, o tempo para amanhã. A resposta aparece no ecrã.</p></div>
-      <div class="tile" style="background:var(--teal)"><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%"><path d="M9,18V5l12,-2v13" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3,18a3,3 0 1,0 6,0a3,3 0 1,0 -6,0" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15,16a3,3 0 1,0 6,0a3,3 0 1,0 -6,0" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Rádio e Música</h3><p>Antena 1, Renascença, TSF, Rádio Amália, M80, Rádio Comercial e mais. Escolha a estação e oiça.</p></div>
-      <div class="tile" style="background:var(--red)"><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%"><path d="M3,14v-2a9,9 0 0,1 18,0v2" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Ajuda à distância</h3><p>Um filho, um amigo ou o nosso suporte liga-se à box para ajudar, sempre com a autorização de quem está em casa.</p></div>
-    </div>
-    <div class="easy">
-      <div><b>Letras grandes</b>Contraste forte e textos curtos, pensados para ler do sofá.</div>
-      <div><b>Não se perde</b>O botão Casa do comando volta sempre ao ecrã do BoxGiro.</div>
-      <div><b>Box mais leve</b>Limpeza automática da memória, todos os dias às 4h.</div>
-      <div><b>Definições à parte</b>Só abrem depois de confirmar, para ninguém mexer sem querer.</div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="ecras">
-  <div class="wrap">
-    <div class="head"><div><h2>Os ecrãs, tal como aparecem na TV</h2><p class="small" style="margin-top:10px">Capturas reais de uma box com o BoxGiro 1.1.</p></div>
-      <div class="ctrl"><button class="navbtn" id="prev" aria-label="Ecrã anterior">‹</button><button class="navbtn" id="next" aria-label="Ecrã seguinte">›</button></div></div>
-    <div class="shots" id="shots" tabindex="0" aria-label="Ecrãs do BoxGiro"></div>
-  </div>
-</section>
-
-<section class="band" id="comprar" style="background:var(--deep)">
-  <div class="wrap">
-    <div class="head"><h2>Como comprar</h2><p class="lead">Tudo é tratado diretamente comigo, no WhatsApp ou pelo telefone 938 183 800.</p></div>
-    <div class="steps">
-      <div><p><b>Mande mensagem</b><span>Carregue em «Comprar pelo WhatsApp» e diga para quem é a box.</span></p></div>
-      <div><p><b>Eu configuro</b><span>Ponho o nome da pessoa no ecrã e deixo tudo pronto a usar.</span></p></div>
-      <div><p><b>Enviamos</b><span>A box segue para a morada que indicar.</span></p></div>
-      <div><p><b>Paga como preferir</b><span>Na entrega (à cobrança), com cartão em até 4 vezes ou com Klarna. Tem 30 dias para devolver.</span></p></div>
-    </div>
-    <div class="center"><a class="btn wa big" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2055%E2%82%AC." style="width:auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Comprar a BoxGiro · 55€</a></div>
-  </div>
-</section>
-
-<section class="band yel" id="launcher">
-  <div class="wrap dl">
+  <div class="wrap herogrid">
     <div>
-      <h2>Já tem box? Compre só o launcher</h2>
-      <div class="price" style="margin-top:10px"><strong style="color:var(--navy)">18€</strong><span>pagamento único</span></div>
-      <p class="lead">Para pôr numa Android TV box que já tenha em casa.</p>
-      <ul><li>O ecrã fácil do BoxGiro, com os seis botões</li><li>Player ilimitado</li><li>Ajuda à distância (RustDesk)</li><li>Jogos e porta-retrato com as fotos da família</li><li>Instruções passo a passo e ajuda pelo WhatsApp</li></ul>
-      <a class="btn n" href="https://wa.me/351938183800?text=Ol%C3%A1!%20J%C3%A1%20tenho%20uma%20box%20e%20quero%20o%20launcher%20BoxGiro%20por%2018%E2%82%AC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Comprar o launcher · 18€</a>
-      <p style="margin-top:12px;font-size:15px">Para boxes com Android 5.0 ou mais recente. Diga-nos o modelo da sua box e confirmamos antes de pagar.</p>
-    </div>
-    <form class="box" id="form" autocomplete="off">
-      <h3>Já comprou? Descarregue aqui</h3>
-      <p class="small">Depois do pagamento recebe um código por mensagem. O ficheiro é um .zip com o APK e as instruções (6,3 MB).</p>
-      <label for="codigo">Código de download</label>
-      <div class="row"><input id="codigo" name="codigo" placeholder="BOXGIRO-XXXX-XXXX" spellcheck="false" autocapitalize="characters"><button class="btn y" id="abrir" type="submit">Desbloquear</button></div>
-      <p id="estado" role="status"></p>
-      <div id="pronto">
-        <button class="btn y" id="guardar" type="button">Guardar BoxGiro-v1.1.zip</button>
-        <ol><li>Abra o .zip e copie o BoxGiro-v1.1.apk para uma pen USB.</li><li>Na box, abra o APK com o gestor de ficheiros e instale.</li><li>Carregue no botão Casa e escolha BoxGiro como ecrã principal, «Sempre».</li></ol>
+      <h1>A sua televisão. <span class="acc">À sua maneira.</span></h1>
+      <p class="lead">Uma experiência Android personalizada para organizar aplicações, jogos, música e muito mais. Simples de utilizar. Fácil de adaptar.</p>
+      <div class="row">
+        <a class="btn p" href="#box" data-track="hero_box" data-product="box" data-intent="info">Conhecer a BoxGiro Box</a>
+        <a class="btn s" href="#launcher" data-track="hero_launcher" data-product="launcher" data-intent="info">Já tenho uma Android Box</a>
       </div>
-    </form>
+      <div class="facts"><span>Software próprio</span><span>Box configurada · 55€</span><span>Launcher · 18€</span></div>
+    </div>
+    <div class="pic">
+      <div class="tv"><div class="screen" aria-label="Ecrãs reais do launcher BoxGiro a rodar">
+        <img src="ecras/inicio.jpg" alt="Ecrã inicial do BoxGiro com seis áreas grandes" width="1280" height="720" fetchpriority="high">
+        <img src="ecras/players.jpg" alt="Área Players do BoxGiro com os players instalados" width="1280" height="720">
+        <img src="ecras/jogos.jpg" alt="Área Jogos do BoxGiro" width="1280" height="720">
+        <img src="ecras/radio.jpg" alt="Área Rádio e Música do BoxGiro" width="1280" height="720">
+      </div></div>
+      <div class="tvstand"></div>
+      <p class="cap">Ecrãs reais do launcher BoxGiro, capturados numa box.</p>
+    </div>
   </div>
 </section>
 
+<!-- 2. O QUE É -->
+<section class="band" id="experiencia" style="background:var(--g1)">
+  <div class="wrap">
+    <div class="head"><h2>Hardware com software próprio</h2><p class="lead">O BoxGiro é um launcher, o ecrã que aparece quando liga a box. Substitui a grelha habitual do Android por um ambiente organizado, feito para o comando.</p></div>
+    <div class="cmp">
+      <figure><div class="fake" role="img" aria-label="Ilustração de um ecrã Android com muitas filas de ícones pequenos"><div class="bar"><i style="width:18%"></i><i style="width:10%"></i><i style="width:8%;margin-left:auto"></i><i style="width:6%"></i></div><div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <figcaption><b>Android habitual <span class="tag">ilustração</span></b><span>Dezenas de ícones pequenos, menus e publicidade a competir pela atenção.</span></figcaption></figure>
+      <figure><img src="ecras/inicio.jpg" alt="Ecrã inicial real do BoxGiro" width="1280" height="720" loading="lazy" style="border-radius:8px">
+        <figcaption><b>Com o BoxGiro <span class="tag">ecrã real</span></b><span>Seis áreas grandes, letras legíveis e o foco sempre visível.</span></figcaption></figure>
+    </div>
+    <div class="points">
+      <div><b>Seis áreas, não dezenas de ícones</b><span>Players, Fotos, Jogos, Perguntar, Rádio e Suporte.</span></div>
+      <div><b>Tudo com setas e OK</b><span>Pensado para o comando, sem rato nem teclado.</span></div>
+      <div><b>Botão Casa volta ao início</b><span>Esteja onde estiver, regressa sempre ao ecrã BoxGiro.</span></div>
+      <div><b>As suas apps continuam lá</b><span>Todas as aplicações instaladas ficam acessíveis numa lista.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FUNCIONALIDADES -->
+<section class="band" id="funcionalidades">
+  <div class="wrap">
+    <div class="head"><h2>O que já pode fazer</h2><p class="lead">Apenas funcionalidades disponíveis hoje no launcher BoxGiro 1.1.</p></div>
+    <div class="feat">
+      <article class="card"><img src="ecras/players.jpg" alt="Área Players" width="1280" height="720" loading="lazy"><div class="in"><h3>Player e players</h3><p>Os players instalados na box aparecem juntos. Escolhe qual surge primeiro e abre com um botão. A box inclui o player ilimitado.</p></div></article>
+      <article class="card"><img src="ecras/jogos.jpg" alt="Área Jogos" width="1280" height="720" loading="lazy"><div class="in"><h3>Jogos para o comando</h3><p>Paciência, Damas, Dominó, Sudoku, Blocos e Bola e Tijolos. Os recordes ficam guardados.</p></div></article>
+      <article class="card"><img src="ecras/radio.jpg" alt="Área Rádio e Música" width="1280" height="720" loading="lazy"><div class="in"><h3>Rádio e música</h3><p>Rádios portuguesas organizadas por estação, com o que está a tocar sempre à vista.</p></div></article>
+      <article class="card"><img src="ecras/enviar-fotos.jpg" alt="Ecrã para enviar fotos do telemóvel" width="1280" height="720" loading="lazy"><div class="in"><h3>Fotografias</h3><p>Envie fotos do telemóvel pelo Wi-Fi da casa, através de um código QR. Passam como porta-retrato quando a TV está parada.</p></div></article>
+      <article class="card txt"><div class="in"><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" ><path d="M12,2a3,3 0 0,1 3,3v6a3,3 0 0,1 -6,0v-6a3,3 0 0,1 3,-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5,11a7,7 0 0,0 14,0M12,18v4M8,22h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Pesquisa por voz</h3><p>A área Perguntar abre a pesquisa por voz do Google: resultados, horários, receitas, o tempo.</p></div></article>
+      <article class="card txt"><div class="in"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Aplicações e atalhos</h3><p>Todas as apps instaladas numa lista simples, e acesso às definições do Android quando precisar.</p></div></article>
+      <article class="card txt"><div class="in"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Personalização</h3><p>Nome no ecrã inicial, players visíveis, player principal, tempo do porta-retrato e limpeza automática diária.</p></div></article>
+      <article class="card txt"><div class="in"><div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" ><path d="M3,14v-2a9,9 0 0,1 18,0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Ajuda à distância</h3><p>Com o RustDesk instalado, um técnico ou um familiar liga-se à box, só depois de aceite no ecrã.</p></div></article>
+      <article class="card txt"><div class="in"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg></div><h3>Box mais leve</h3><p>Limpeza da memória e da cache dos players, manual ou automática todos os dias às 4h.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. DUAS FORMAS -->
+<section class="band" id="escolher" style="background:var(--g1)">
+  <div class="wrap">
+    <div class="head"><h2>Duas formas de ter BoxGiro</h2><p class="lead">Não tem box? Compre uma já configurada. Já tem uma Android Box? Instale o launcher.</p></div>
+    <div class="offers">
+      <article class="offer main" id="box">
+        <span class="kind">Opção 1 · BoxGiro Box</span>
+        <h3>Uma nova experiência, pronta a utilizar.</h3>
+        <p class="sub">Para quem quer comprar uma box já configurada.</p>
+        <img src="produto.webp" alt="BoxGiro Box com comando, ligada a uma TV com o ecrã BoxGiro (imagem ilustrativa)" width="1600" height="1120" loading="lazy">
+        <div class="price"><strong>55€</strong><span>box configurada + player ilimitado, com comando</span></div>
+        <dl class="specs"><dt>Processador</dt><dd>Allwinner H618 (4 núcleos)</dd><dt>Sistema</dt><dd>Android 12</dd><dt>Ligações</dt><dd>HDMI e Wi-Fi</dd><dt>Software</dt><dd>Launcher BoxGiro instalado</dd></dl>
+        <ul class="list">
+          <li>Configurada antes do envio: o seu nome no ecrã, players e ajuda à distância</li>
+          <li>Garantia de 3 anos, com fatura</li>
+          <li>30 dias para devolver</li>
+          <li>Paga na entrega (à cobrança), cartão em até 4 vezes ou Klarna</li>
+        </ul>
+        <div class="cta">
+          <a class="btn p w" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2055%E2%82%AC." data-track="buy_box" data-product="box" data-intent="checkout">Comprar BoxGiro Box · 55€</a>
+          <p class="note">A compra é confirmada consigo por WhatsApp ou pelo telefone 938 183 800.</p>
+        </div>
+      </article>
+      <article class="offer">
+        <span class="kind">Opção 2 · BoxGiro Launcher</span>
+        <h3>Aproveite a sua Android Box atual.</h3>
+        <p class="sub">Para quem já tem um equipamento compatível.</p>
+        <figure style="margin:18px 0 6px"><div class="tv" style="padding:8px;border-radius:14px"><div class="screen"><img src="ecras/players.jpg" alt="Área Players do launcher BoxGiro" width="1280" height="720" loading="lazy" style="opacity:1;animation:none"></div></div><figcaption class="small" style="margin-top:10px">O mesmo ecrã da BoxGiro Box, na sua box (ecrã real).</figcaption></figure>
+        <div class="price"><strong>18€</strong><span>pagamento único</span></div>
+        <ul class="list">
+          <li>O ambiente BoxGiro completo: seis áreas, jogos, fotos e rádio</li>
+          <li>Player ilimitado e ajuda à distância (RustDesk)</li>
+          <li>Instalação por pen USB, com instruções passo a passo</li>
+          <li>Apoio à instalação por WhatsApp e telefone</li>
+          <li>Android 5.0 ou superior, com comando de setas e OK</li>
+          <li>Validado na box Z18 com Android 12; confirmamos o seu modelo antes do pagamento</li>
+        </ul>
+        <div class="cta">
+          <a class="btn s w" href="#launcher" data-track="offer_launcher" data-product="launcher" data-intent="info">Conhecer o launcher</a>
+          <p class="note">Não funciona em todas as boxes. Verifique a compatibilidade primeiro.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. DEMONSTRAÇÃO -->
+<section class="band" id="demonstracao">
+  <div class="wrap demo">
+    <div class="phone"><video src="boxgiro.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="Vídeo de apresentação do BoxGiro" data-track-video="demo"></video></div>
+    <div>
+      <h2>Veja o que está a comprar</h2>
+      <p class="lead" style="margin-top:14px">O vídeo mostra o ecrã inicial, a navegação pelo comando, os players, os jogos, a pesquisa, a rádio e o envio de fotos. Os ecrãs do launcher são reais; o telemóvel e a ajuda à distância são simulados.</p>
+      <div class="shots" id="shots" tabindex="0" aria-label="Ecrãs reais do BoxGiro" style="margin-top:24px"></div>
+      <div class="ctrl"><button class="navbtn" id="prev" aria-label="Ecrã anterior">‹</button><button class="navbtn" id="next" aria-label="Ecrã seguinte">›</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PARA QUEM -->
+<section class="band" id="para-quem" style="background:var(--g1)">
+  <div class="wrap">
+    <div class="head"><h2>Uma experiência, várias maneiras de a usar</h2></div>
+    <div class="who">
+      <div><b>Quem quer uma TV mais simples</b><span>Liga, escolhe com as setas e carrega OK. Sem menus escondidos.</span></div>
+      <div><b>Casas com várias gerações</b><span>Cada um encontra o que procura: players, jogos, rádio ou as fotos da família.</span></div>
+      <div><b>Quem já tem uma Android Box</b><span>Dá uma vida nova ao equipamento que já tem, por 18€.</span></div>
+      <div><b>Quem gosta de organizar</b><span>Escolhe os players, o principal e o que aparece no ecrã inicial.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAUNCHER: compatibilidade, instalação e download -->
+<section class="band" id="launcher">
+  <div class="wrap">
+    <div class="head"><h2>BoxGiro Launcher</h2><p class="lead">O mesmo ambiente da BoxGiro Box, para instalar na Android Box que já tem. Primeiro confirmamos que o seu equipamento é compatível.</p></div>
+    <div class="lgrid">
+      <div class="panel">
+        <h3>Como funciona a instalação</h3>
+        <ol class="steps">
+          <li><p><b>Verifique a compatibilidade</b><span>Diga-nos o modelo e a versão do Android. Respondemos antes de pagar.</span></p></li>
+          <li><p><b>Pague 18€</b><span>Recebe por mensagem um código de download pessoal.</span></p></li>
+          <li><p><b>Instale por pen USB</b><span>Copie o ficheiro para a pen, abra-o na box e escolha BoxGiro como ecrã principal.</span></p></li>
+          <li><p><b>Conte com apoio</b><span>Se alguma coisa não correr bem, ajudamos por WhatsApp ou telefone.</span></p></li>
+        </ol>
+        <details class="dl"><summary>Já comprou? Descarregar com o código</summary>
+          <form id="form" autocomplete="off">
+            <label for="codigo">Código de download</label>
+            <div class="row"><input id="codigo" class="code" type="text" name="codigo" placeholder="BOXGIRO-XXXX-XXXX" spellcheck="false" autocapitalize="characters" style="flex:1 1 220px"><button class="btn p" id="abrir" type="submit">Desbloquear</button></div>
+            <p id="estado" role="status"></p>
+            <div id="pronto">
+              <button class="btn p" id="guardar" type="button">Guardar BoxGiro-v1.1.zip</button>
+              <ol><li>Abra o .zip e copie o BoxGiro-v1.1.apk para uma pen USB.</li><li>Na box, abra o APK com o gestor de ficheiros e instale.</li><li>Carregue no botão Casa e escolha BoxGiro como ecrã principal, «Sempre».</li></ol>
+            </div>
+          </form>
+        </details>
+      </div>
+      <div class="panel" id="compat">
+        <h3>Verificar compatibilidade</h3>
+        <p class="small" style="margin-top:6px">A versão do Android está nas definições da box, em «Acerca de» ou «Informações».</p>
+        <label for="cModel">Marca e modelo da box</label>
+        <input id="cModel" type="text" placeholder="Ex.: Z18, X96 Max, Mi Box S" autocomplete="off">
+        <label for="cAndroid">Versão do Android</label>
+        <select id="cAndroid"><option value="">Escolha…</option><option value="old">Android 4 ou anterior</option><option>Android 5 a 8</option><option>Android 9 ou 10</option><option>Android 11</option><option>Android 12</option><option>Android 13 ou mais recente</option><option>Google TV / Android TV</option><option value="nao-sei">Não sei</option></select>
+        <label for="cRemote">O comando tem setas e botão OK?</label>
+        <select id="cRemote"><option value="sim">Sim</option><option value="nao">Não / só rato aéreo</option></select>
+        <p id="compatMsg" role="status"></p>
+        <a class="btn p w" id="compatBtn" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20o%20launcher%20BoxGiro%20(18%E2%82%AC).%20Pode%20confirmar%20a%20compatibilidade%20da%20minha%20box%3F" data-track="compat_whatsapp" data-product="launcher" data-intent="checkout">Confirmar compatibilidade no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ASSISTÊNCIA -->
+<section class="band" id="assistencia" style="background:var(--g1)">
+  <div class="wrap">
+    <div class="head"><h2>Assistência e instalação</h2><p class="lead">O apoio depende da forma como tem o BoxGiro.</p></div>
+    <div class="help">
+      <div class="panel"><h3>BoxGiro Box</h3><p>Configuramos a box antes do envio: launcher como ecrã principal, nome no ecrã, players e ajuda à distância. Em casa, liga à TV por HDMI e ao Wi-Fi.</p></div>
+      <div class="panel"><h3>Launcher numa box compatível</h3><p>Confirmamos o modelo antes do pagamento. A instalação faz-se por pen USB, com instruções passo a passo e apoio por WhatsApp ou telefone.</p></div>
+      <div class="panel"><h3>Assistência remota</h3><p>Disponível através do RustDesk. A ligação só começa depois de alguém aceitar no ecrã da TV. Pode ficar reservada à família ou ser desligada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONFIANÇA -->
+<section class="band" id="confianca">
+  <div class="wrap">
+    <div class="head"><h2>Compre com confiança</h2></div>
+    <div class="trust">
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Garantia de 3 anos</b><span>A garantia legal para bens novos, com fatura.</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>30 dias para devolver</b><span>A contar da entrega da BoxGiro Box. Combinamos a devolução consigo.</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Pagamento</b><span>Na entrega (à cobrança), cartão em até 4 vezes ou Klarna.</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h13v11H1zM14 8h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>Entrega</b><span>Envio para a morada que indicar; o prazo é confirmado na encomenda.</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Contacto direto</b><span>WhatsApp e telefone 938 183 800. Assistech Portugal, Faro.</span></div>
+      <div><b><svg aria-hidden="true" viewBox="0 0 24 24" ><path d="M3,14v-2a9,9 0 0,1 18,0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Assistência</b><span>Apoio à instalação e ajuda à distância com autorização.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PERGUNTAS -->
 <section class="band paper" id="perguntas">
   <div class="wrap faq">
-    <h2 style="margin-bottom:20px">Perguntas frequentes</h2>
-    <details><summary>Como funciona o pagamento?</summary><p>Pode pagar na entrega, à cobrança: paga ao carteiro quando a box chega. Também pode pagar com cartão bancário em até 4 vezes ou com Klarna. Combinamos tudo no WhatsApp ou por telefone antes de a box seguir.</p></details>
-    <details><summary>E se os meus pais não se adaptarem?</summary><p>Tem 30 dias, a contar da entrega, para devolver a box. Fale connosco no WhatsApp e combinamos a devolução.</p></details>
-    <details><summary>Tem garantia?</summary><p>Sim. A box tem a garantia legal de 3 anos e segue com fatura. Se avariar, fale connosco e resolvemos.</p></details>
-    <details><summary>E a box da MEO, NOS ou Vodafone?</summary><p>Continua igual, com os canais de sempre. O BoxGiro liga-se a outra entrada HDMI da televisão. Para passar de uma para a outra usa-se o botão de entrada (Source ou Input) do comando da TV, e explicamos por telefone se for preciso.</p></details>
-    <details><summary>Posso encomendar por telefone?</summary><p>Sim. Ligue para o 938 183 800 e tratamos de tudo consigo.</p></details>
-    <details><summary>A box já vem pronta a usar?</summary><p>Sim. Eu configuro a box antes de a enviar: o BoxGiro fica como ecrã principal, com o nome da pessoa, os players e a ajuda à distância. Em casa é só ligar à TV e ao Wi-Fi.</p></details>
-    <details><summary>O BoxGiro traz canais ou listas?</summary><p>Não. O BoxGiro é o ecrã inicial da box: organiza os players, as fotos, os jogos e a rádio. Não inclui canais, conteúdos nem listas, e não os vendemos.</p></details>
-    <details><summary>Precisa de internet?</summary><p>Os players, a rádio e o Perguntar precisam de internet. Os jogos funcionam sem internet, e o envio de fotos usa o Wi-Fi de casa.</p></details>
-    <details><summary>Como funciona a ajuda à distância?</summary><p>Com a app RustDesk, que fica instalada na box. A pessoa em casa carrega em «Ajuda à distância» e só depois de aceitar no ecrã é que quem ajuda vê a TV. Se preferir, o acesso fica só para a família, ou desligamos esta função.</p></details>
-    <details><summary>Como envio as fotos para a TV?</summary><p>Em «Fotos e Vídeos», escolha «Enviar fotos do telemóvel». Aponte a câmara do telemóvel ao código que aparece na TV, escolha as fotos e carregue em Enviar. O telemóvel tem de estar no Wi-Fi da casa onde está a box.</p></details>
+    <h2 style="margin-bottom:18px">Perguntas frequentes</h2>
+    <details><summary>O que é o BoxGiro?</summary><p>É um launcher, o ecrã inicial de uma Android Box, desenvolvido pela Assistech Portugal. Organiza players, jogos, fotos, rádio e pesquisa em seis áreas grandes, fáceis de usar com o comando. Pode tê-lo numa box já configurada ou instalá-lo numa box compatível.</p></details>
+    <details><summary>Qual é a diferença entre a box e o launcher?</summary><p>A BoxGiro Box (55€) é o equipamento com o launcher e o player ilimitado instalados e configurados. O BoxGiro Launcher (18€) é só o software, para instalar numa Android Box que já tenha.</p></details>
+    <details><summary>Posso instalar numa box que já tenho?</summary><p>Sim, se for compatível: Android 5.0 ou superior e comando com setas e OK. O launcher foi validado na box Z18 com Android 12. Para outros modelos, confirmamos antes do pagamento.</p></details>
+    <details><summary>Como sei se o meu equipamento é compatível?</summary><p>Use a verificação de compatibilidade nesta página ou envie-nos a marca, o modelo e a versão do Android (está nas definições da box, em «Acerca de»). Respondemos antes de qualquer pagamento.</p></details>
+    <details><summary>Preciso de conhecimentos técnicos?</summary><p>Na BoxGiro Box, não: chega configurada e só precisa de a ligar à TV e ao Wi-Fi. No launcher, basta copiar um ficheiro para uma pen USB e instalá-lo; enviamos instruções e ajudamos se for preciso.</p></details>
+    <details><summary>O BoxGiro inclui canais ou conteúdos?</summary><p>Não. O BoxGiro organiza as aplicações e funcionalidades da box. Não inclui canais, listas nem acesso a conteúdos ou serviços pagos de terceiros.</p></details>
+    <details><summary>Como funciona a assistência?</summary><p>Por WhatsApp e telefone (938 183 800). Para problemas na TV, a ajuda à distância através do RustDesk só se liga depois de alguém aceitar no ecrã.</p></details>
+    <details><summary>Posso utilizar as aplicações que já tenho instaladas?</summary><p>Sim. Os players instalados aparecem na área Players, e todas as aplicações ficam acessíveis numa lista a partir das Definições do BoxGiro.</p></details>
+    <details><summary>E a box da MEO, NOS ou Vodafone?</summary><p>Continua igual. A BoxGiro Box liga-se a outra entrada HDMI da televisão; muda-se entre elas com o botão de entrada (Source ou Input) do comando da TV.</p></details>
+    <details><summary>Como funciona o pagamento e a devolução?</summary><p>Pode pagar na entrega (à cobrança), com cartão em até 4 vezes ou com Klarna. Tem 30 dias, a contar da entrega, para devolver a BoxGiro Box; fale connosco e combinamos a devolução.</p></details>
   </div>
 </section>
 
-<section class="band rev" id="revendedores">
-  <div class="wrap revgrid">
-    <div>
-      <h2>Seja revendedor BoxGiro</h2>
-      <p class="lead" style="margin-top:14px">Tem uma loja, vende eletrónica ou conhece muitas famílias com pais e avós em casa? Venda a BoxGiro na sua zona.</p>
-      <div class="who">
-        <div><b>Lojas de eletrónica e informática</b><span>Um produto pronto a vender, fácil de explicar ao balcão.</span></div>
-        <div><b>Técnicos e instaladores</b><span>Para quem já instala TV, internet ou ajuda famílias em casa.</span></div>
-        <div><b>Lares, centros de dia e associações</b><span>Uma TV simples para quem tem pouca paciência para tecnologia.</span></div>
-      </div>
+<!-- 10. CHAMADA FINAL -->
+<section class="band final" id="final">
+  <div class="wrap">
+    <h2>Está na hora de transformar a sua experiência Android.</h2>
+    <div class="row">
+      <a class="btn p" href="#box" data-track="final_box" data-product="box" data-intent="info">Quero conhecer a box</a>
+      <a class="btn s" href="#launcher" data-track="final_launcher" data-product="launcher" data-intent="info">Quero instalar o launcher</a>
     </div>
-    <div>
-      <h3 style="font-size:26px;margin-bottom:22px">Como funciona</h3>
-      <div class="steps">
-        <div><p><b>Fale comigo no WhatsApp</b><span>Diga onde está e como vende: loja, online ou porta a porta.</span></p></div>
-        <div><p><b>Recebe as condições de revenda</b><span>Preços por quantidade e formas de pagamento, combinados consigo.</span></p></div>
-        <div><p><b>Encomenda as boxes</b><span>Seguem já configuradas com o BoxGiro, prontas a entregar ao cliente.</span></p></div>
-        <div><p><b>Divulga com o nosso material</b><span>O vídeo, as imagens e os textos desta página, para usar nas suas redes.</span></p></div>
-      </div>
-      <a class="btn wa big" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20saber%20como%20ser%20revendedor%20BoxGiro." style="margin-top:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Quero ser revendedor</a>
-      <p class="note">As condições de revenda são combinadas caso a caso pelo WhatsApp 938 183 800.</p>
+    <div class="rev" style="margin-top:clamp(40px,6vw,72px);text-align:left">
+      <div><b style="font-size:19px">Lojas, técnicos e instaladores</b><p>Venda ou instale o BoxGiro: boxes configuradas e condições por quantidade, combinadas consigo.</p></div>
+      <a class="btn s" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Tenho%20interesse%20em%20vender%20ou%20instalar%20o%20BoxGiro." data-track="revenda_whatsapp" data-intent="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Falar sobre revenda</a>
     </div>
   </div>
 </section>
+</main>
 
 <footer class="band">
   <div class="wrap">
-    <div><p style="font-size:22px"><b>Box<span style="color:var(--y)">Giro</span></b> · um produto Assistech Portugal, Faro</p>
-      <p style="margin-top:10px">O BoxGiro é um ecrã inicial (launcher) para Android TV box e não inclui canais, conteúdos nem listas. As apps que cada pessoa instala e o que vê nelas são da sua responsabilidade. Os nomes das rádios, das apps e dos meios de pagamento pertencem aos seus donos.</p></div>
-    <div><p><b>WhatsApp e telefone:</b> 938 183 800</p><p style="margin-top:6px"><b>Loja:</b> <a href="https://assistechportugal.store">assistechportugal.store</a></p><p style="margin-top:6px"><a href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2055%E2%82%AC.">Comprar pelo WhatsApp</a> · <a href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20saber%20como%20ser%20revendedor%20BoxGiro.">Revendedores</a></p></div>
+    <div><p style="font-size:21px"><b>Box<span class="acc">Giro</span></b> · Assistech Portugal, Faro</p>
+      <p style="margin-top:10px">O BoxGiro é um launcher para Android TV box e não inclui canais, conteúdos nem listas. As aplicações que cada pessoa instala e o que vê nelas são da sua responsabilidade. Os nomes de aplicações, rádios e meios de pagamento pertencem aos seus donos.</p></div>
+    <div><p><b>WhatsApp e telefone:</b> 938 183 800</p>
+      <p style="margin-top:6px"><a href="https://wa.me/351938183800?text=Ol%C3%A1!%20Tenho%20uma%20pergunta%20sobre%20o%20BoxGiro." data-track="footer_whatsapp" data-intent="contact">Falar connosco no WhatsApp</a></p>
+      <p style="margin-top:6px"><b>Loja:</b> <a href="https://assistechportugal.store">assistechportugal.store</a></p>
+      <p style="margin-top:6px"><a href="https://www.livroreclamacoes.pt/Inicio/">Livro de Reclamações Eletrónico</a></p></div>
   </div>
 </footer>
 
-<a class="btn wa sticky" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2055%E2%82%AC."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Comprar · 55€ · paga na entrega</a>
+<nav class="mbar" aria-label="Comprar">
+  <a class="btn p" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2055%E2%82%AC." data-track="bar_box" data-product="box" data-intent="checkout">Box · 55€</a>
+  <a class="btn s" href="#launcher" data-track="bar_launcher" data-product="launcher" data-intent="info">Já tenho box</a>
+</nav>
 
 <script>
 {
+/* ===== Configuração (preencher quando existir) =====
+   checkoutBox / checkoutLauncher: link de pagamento online (Stripe, SumUp, loja). Vazio = a compra segue pelo WhatsApp.
+   metaPixel: ID do Meta Pixel (só números). ga4: ID do Google Analytics 4 (G-XXXXXXX). Vazios = nada é carregado. */
+const BG = { checkoutBox: '', checkoutLauncher: '', metaPixel: '', ga4: '' };
+const PRICE = { box: 55, launcher: 18 };
+const WA = 'https://wa.me/351938183800?text=';
+
+/* ===== Medição ===== */
+window.dataLayer = window.dataLayer || [];
+if (BG.metaPixel) {
+  !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', BG.metaPixel); fbq('track', 'PageView');
+}
+if (BG.ga4) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(BG.ga4); document.head.appendChild(s);
+  window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', BG.ga4);
+}
+const track = (name, params = {}, fbStandard) => {
+  try {
+    dataLayer.push(Object.assign({ event: name }, params));
+    if (BG.ga4 && window.gtag) gtag('event', name, params);
+    if (BG.metaPixel && window.fbq) { if (fbStandard) fbq('track', fbStandard, params); else fbq('trackCustom', name, params); }
+  } catch (e) {}
+};
+const item = p => p ? { item_id: 'boxgiro-' + p, value: PRICE[p], currency: 'EUR' } : {};
+
+/* links de compra: usam o checkout online quando estiver configurado */
+document.querySelectorAll('[data-buy]').forEach(a => { const url = a.dataset.buy === 'box' ? BG.checkoutBox : BG.checkoutLauncher; if (url) a.href = url; });
+
+/* cliques nos botões */
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-track]'); if (!a) return;
+  const p = a.dataset.product, intent = a.dataset.intent || 'info', label = a.dataset.track;
+  const isWa = (a.getAttribute('href') || '').startsWith('https://wa.me');
+  track('cta_click', Object.assign({ cta: label, intent }, item(p)));
+  if (intent === 'checkout') track('begin_checkout', Object.assign({ cta: label, channel: isWa ? 'whatsapp' : 'online' }, item(p)), 'InitiateCheckout');
+  if (isWa) track('contact', { cta: label, channel: 'whatsapp' }, 'Contact');
+});
+
+/* visualização das ofertas */
+if ('IntersectionObserver' in window) {
+  const seen = new Set();
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; const p = en.target.id === 'box' ? 'box' : 'launcher';
+    if (seen.has(p)) return; seen.add(p); track('view_item', item(p), 'ViewContent');
+  }), { threshold: .4 });
+  ['box', 'launcher'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+}
+const vid = document.querySelector('video[data-track-video]');
+if (vid) vid.addEventListener('play', () => track('video_play', { video: 'demo' }), { once: true });
+
+/* ===== Ecrãs reais ===== */
 const SHOTS = [
-  ['inicio', 'Ecrã principal', 'Seis botões grandes. O foco amarelo mostra onde está.'],
-  ['players', 'Players', 'Os players de vídeo instalados na box, num só sítio.'],
-  ['enviar-fotos', 'Enviar fotos do telemóvel', 'Aponte a câmara ao código e escolha as fotos.'],
-  ['jogos', 'Jogos', 'Seis jogos simples, para jogar só com o comando.'],
+  ['inicio', 'Ecrã inicial', 'Seis áreas grandes; o foco mostra onde está.'],
+  ['players', 'Players', 'Os players instalados na box, num só sítio.'],
+  ['jogos', 'Jogos', 'Seis jogos feitos para o comando.'],
   ['damas', 'Damas', 'Contra a TV, com as regras de sempre.'],
   ['paciencia', 'Paciência', 'As cartas como na mesa, com setas e OK.'],
-  ['blocos', 'Blocos', 'Largo ou Clássico, e o recorde fica guardado.'],
-  ['radio', 'Rádio e Música', 'As rádios portuguesas, de graça.'],
+  ['blocos', 'Blocos', 'Modo Largo ou Clássico, com recorde guardado.'],
+  ['radio', 'Rádio e Música', 'Rádios portuguesas por estação.'],
+  ['enviar-fotos', 'Enviar fotos', 'Código QR para enviar fotos do telemóvel.'],
 ];
 const shots = document.getElementById('shots');
 shots.innerHTML = SHOTS.map(s => `<figure><img src="ecras/${s[0]}.jpg" alt="Ecrã ${s[1]} do BoxGiro" loading="lazy" width="1280" height="720"><figcaption>${s[1]}<span>${s[2]}</span></figcaption></figure>`).join('');
-const step = d => { const f = shots.querySelector('figure'); shots.scrollBy({ left: d * (f.offsetWidth + 20), behavior: 'smooth' }); };
+const step = d => { const f = shots.querySelector('figure'); shots.scrollBy({ left: d * (f.offsetWidth + 16), behavior: 'smooth' }); };
 document.getElementById('prev').addEventListener('click', () => step(-1));
 document.getElementById('next').addEventListener('click', () => step(1));
 shots.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
 
-// download com código: o .zip está cifrado (AES-GCM) e só abre com o código certo
+/* ===== Verificação de compatibilidade ===== */
+const cModel = document.getElementById('cModel'), cAndroid = document.getElementById('cAndroid'), cRemote = document.getElementById('cRemote');
+const compatMsg = document.getElementById('compatMsg'), compatBtn = document.getElementById('compatBtn');
+const compat = () => {
+  const model = cModel.value.trim().slice(0, 80), v = cAndroid.value, vText = cAndroid.options[cAndroid.selectedIndex].text, remote = cRemote.value;
+  let msg = '', cls = '';
+  if (v === 'old') { msg = 'O BoxGiro precisa do Android 5.0 ou superior. Nesta box não funciona, mas a BoxGiro Box pode ser uma alternativa.'; cls = 'bad'; }
+  else if (remote === 'nao') { msg = 'O BoxGiro é feito para comandos com setas e OK. Fale connosco antes de comprar.'; cls = 'bad'; }
+  else if (v && v !== 'nao-sei') { msg = 'À partida é compatível. Confirmamos o seu modelo antes do pagamento.'; cls = 'ok'; }
+  else if (v === 'nao-sei') { msg = 'Sem problema: diga-nos o modelo e ajudamos a encontrar a versão.'; }
+  compatMsg.textContent = msg; compatMsg.className = cls;
+  const text = 'Olá! Quero o launcher BoxGiro (18€). Pode confirmar a compatibilidade?\nBox: ' + (model || '(não sei)') + '\nAndroid: ' + (v ? vText : '(não sei)') + '\nComando com setas e OK: ' + (remote === 'sim' ? 'sim' : 'não');
+  compatBtn.href = BG.checkoutLauncher && cls === 'ok' ? BG.checkoutLauncher : WA + encodeURIComponent(text);
+};
+[cModel, cAndroid, cRemote].forEach(el => el.addEventListener('input', compat));
+cAndroid.addEventListener('change', () => track('compat_check', { android: cAndroid.value || 'vazio' }));
+
+/* ===== Download com código: o .zip está cifrado (AES-GCM) e só abre com o código certo ===== */
 const form = document.getElementById('form'), input = document.getElementById('codigo'), estado = document.getElementById('estado');
 const pronto = document.getElementById('pronto'), guardar = document.getElementById('guardar'), abrir = document.getElementById('abrir');
 let pacote = null, ficheiro = null, downloads = null;
@@ -389,6 +582,7 @@ form.addEventListener('submit', async e => {
     catch (err) { say('Código errado. Confirme as letras e os números, ou peça ajuda no WhatsApp.', 'bad'); return; }
     ficheiro = new Blob([plain]);
     say('Código certo. Já pode guardar o ficheiro.', 'good');
+    track('launcher_unlock', item('launcher'));
     pronto.style.display = 'block'; guardar.focus();
   } catch (err) { say('Não foi possível abrir o ficheiro agora. Tente de novo daqui a pouco.', 'bad'); }
   finally { abrir.disabled = false; }
@@ -401,6 +595,7 @@ guardar.addEventListener('click', async () => {
       a.href = url; a.download = pacote.name; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
       say('Download iniciado. Siga os três passos abaixo.', 'good');
+      track('launcher_download', item('launcher'));
     } catch (e) { say('Não foi possível guardar o ficheiro neste navegador. Tente noutro navegador.', 'bad'); }
     return;
   }
