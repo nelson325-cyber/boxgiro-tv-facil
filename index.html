@@ -238,6 +238,7 @@ footer a{color:var(--ink)}
       <div class="row">
         <a class="btn p xl" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2035%E2%82%AC." data-track="hero_buy" data-product="box" data-intent="checkout">Compre aqui agora · 35€</a>
         <a class="btn s" href="#box" data-track="hero_box" data-product="box" data-intent="info">Ver o que inclui</a>
+        <a class="btn s" href="#demonstracao" id="verVideo" data-track="hero_video" data-intent="info"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:none"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Como funciona</a>
       </div>
       <p class="paynote">Pagamento seguro: cartão, MB WAY, Multibanco ou Revolut Pay. Prefere pagar na entrega? <a href="https://wa.me/351938183800?text=Ol%C3%A1%21%20Quero%20a%20BoxGiro%20Box%20configurada%20%2835%E2%82%AC%29%20com%20pagamento%20na%20entrega%20%28%C3%A0%20cobran%C3%A7a%29." data-track="hero_cobranca" data-product="box" data-intent="checkout">Fale connosco no WhatsApp</a>.</p>
       <div class="facts"><span>Software próprio</span><span>Box configurada · 35€</span><span>Compra online com envio grátis</span></div>
@@ -513,6 +514,8 @@ if ('IntersectionObserver' in window) {
 }
 const vid = document.querySelector('video[data-track-video]');
 if (vid) vid.addEventListener('play', () => track('video_play', { video: 'demo' }), { once: true });
+const verVideo = document.getElementById('verVideo');
+if (verVideo && vid) verVideo.addEventListener('click', () => { try { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} });
 
 /* ===== Ecrãs reais ===== */
 const SHOTS = [
