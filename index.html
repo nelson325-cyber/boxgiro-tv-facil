@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BoxGiro · A sua televisão. À sua maneira.</title>
-<meta name="description" content="BoxGiro: uma experiência Android com software próprio. Organize aplicações, jogos, música e fotos num ecrã simples. BoxGiro Box configurada por 35€ ou launcher para a sua Android Box por 18€.">
+<meta name="description" content="BoxGiro: uma experiência Android com software próprio. Organize aplicações, jogos, música e fotos num ecrã simples. BoxGiro Box configurada por 35€ com compra online e envio grátis. Launcher para a sua Android Box por 7€.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://boxgiro.pt/">
 <meta property="og:title" content="BoxGiro · A sua televisão. À sua maneira.">
-<meta property="og:description" content="Uma experiência Android mais simples, organizada e personalizável. BoxGiro Box por 35€ · Launcher por 18€.">
+<meta property="og:description" content="Uma experiência Android mais simples, organizada e personalizável. BoxGiro Box por 35€ · Launcher por 7€.">
 <meta property="og:image" content="https://boxgiro.pt/thumb.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -52,6 +52,10 @@ p{margin:0}
 .btn.s{border-color:var(--line);background:var(--g2);color:var(--ink)}
 .btn.s:hover{border-color:var(--acc)}
 .btn.w{width:100%}
+.btn.xl{min-height:64px;padding:14px 30px;font-size:20px;box-shadow:0 12px 32px rgba(57,209,127,.35)}
+.btn.xl:hover{box-shadow:0 14px 40px rgba(57,209,127,.5)}
+.paynote{font-size:14px;color:var(--muted);margin-top:12px}
+.paynote a{color:var(--ink)}
 .btn svg{width:22px;height:22px;flex:none}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,44px)}
@@ -132,7 +136,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,13,12,.9);backdrop-fi
 .specs dt{color:var(--muted)}.specs dd{margin:0}
 .offer .cta{margin-top:auto;display:grid;gap:10px}
 .offer .note{font-size:14px;color:var(--muted);text-align:center}
-@media(max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}}
+.offers.one{grid-template-columns:minmax(0,1fr)}
+.offer.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.offer.wide .cta{margin-top:18px}
+@media(max-width:860px){.offers{grid-template-columns:minmax(0,1fr)}.offer.wide{grid-template-columns:minmax(0,1fr)}}
 /* demonstração */
 .demo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 .phone{width:min(82vw,330px);margin:0 auto;background:#060707;border-radius:40px;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 0 0 1px #333}
@@ -217,8 +224,8 @@ footer a{color:var(--ink)}
 <body>
 <header><nav class="nav" aria-label="Principal">
   <a class="logo" href="#topo" aria-label="BoxGiro, início"><span class="mark"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4,4h16a2,2 0 0 1 2,2v10a2,2 0 0 1 -2,2H4a2,2 0 0 1 -2,-2V6a2,2 0 0 1 2,-2z" fill="none" stroke="#39D17F" stroke-width="2"/><path d="M10,8.2l5,2.8 -5,2.8z" fill="#F1F4F2"/><path d="M8,21h8" stroke="#39D17F" stroke-width="2" stroke-linecap="round"/></svg></span><span>Box<b>Giro</b></span></a>
-  <div class="links"><a href="#experiencia">Experiência</a><a href="#funcionalidades">Funcionalidades</a><a href="#box">Box</a><a href="#launcher">Launcher</a><a href="#assistencia">Assistência</a><a href="#perguntas">Perguntas</a></div>
-  <a class="btn p" href="#escolher" data-track="nav_escolher">Escolher</a>
+  <div class="links"><a href="#experiencia">Experiência</a><a href="#funcionalidades">Funcionalidades</a><a href="#box">Box</a><a href="#assistencia">Assistência</a><a href="#perguntas">Perguntas</a><a href="#launcher">Launcher</a></div>
+  <a class="btn p" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2035%E2%82%AC." data-track="nav_buy" data-product="box" data-intent="checkout">Comprar · 35€</a>
 </nav></header>
 
 <main>
@@ -229,10 +236,11 @@ footer a{color:var(--ink)}
       <h1>A sua televisão. <span class="acc">À sua maneira.</span></h1>
       <p class="lead">Uma experiência Android personalizada para organizar aplicações, jogos, música e muito mais. Simples de utilizar. Fácil de adaptar.</p>
       <div class="row">
-        <a class="btn p" href="#box" data-track="hero_box" data-product="box" data-intent="info">Conhecer a BoxGiro Box</a>
-        <a class="btn s" href="#launcher" data-track="hero_launcher" data-product="launcher" data-intent="info">Já tenho uma Android Box</a>
+        <a class="btn p xl" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2035%E2%82%AC." data-track="hero_buy" data-product="box" data-intent="checkout">Compre aqui agora · 35€</a>
+        <a class="btn s" href="#box" data-track="hero_box" data-product="box" data-intent="info">Ver o que inclui</a>
       </div>
-      <div class="facts"><span>Software próprio</span><span>Box configurada · 35€</span><span>Launcher · 18€</span></div>
+      <p class="paynote">Pagamento seguro: cartão, MB WAY, Multibanco ou Revolut Pay. Prefere pagar na entrega? <a href="https://wa.me/351938183800?text=Ol%C3%A1%21%20Quero%20a%20BoxGiro%20Box%20configurada%20%2835%E2%82%AC%29%20com%20pagamento%20na%20entrega%20%28%C3%A0%20cobran%C3%A7a%29." data-track="hero_cobranca" data-product="box" data-intent="checkout">Fale connosco no WhatsApp</a>.</p>
+      <div class="facts"><span>Software próprio</span><span>Box configurada · 35€</span><span>Compra online com envio grátis</span></div>
     </div>
     <div class="pic">
       <div class="tv"><div class="screen" aria-label="Ecrãs reais do launcher BoxGiro a rodar">
@@ -284,46 +292,33 @@ footer a{color:var(--ink)}
   </div>
 </section>
 
-<!-- 4. DUAS FORMAS -->
+<!-- 4. BOXGIRO BOX (compra) -->
 <section class="band" id="escolher" style="background:var(--g1)">
   <div class="wrap">
-    <div class="head"><h2>Duas formas de ter BoxGiro</h2><p class="lead">Não tem box? Compre uma já configurada. Já tem uma Android Box? Instale o launcher.</p></div>
-    <div class="offers">
-      <article class="offer main" id="box">
-        <span class="kind">Opção 1 · BoxGiro Box</span>
-        <h3>Uma nova experiência, pronta a utilizar.</h3>
-        <p class="sub">Para quem quer comprar uma box já configurada.</p>
-        <img src="produto.webp" alt="BoxGiro Box com comando, ligada a uma TV com o ecrã BoxGiro (imagem ilustrativa)" width="1600" height="1120" loading="lazy">
-        <div class="price"><strong>35€</strong><span>box configurada + player ilimitado, com comando</span></div>
-        <dl class="specs"><dt>Processador</dt><dd>Allwinner H618 (4 núcleos)</dd><dt>Sistema</dt><dd>Android 12</dd><dt>Ligações</dt><dd>HDMI e Wi-Fi</dd><dt>Software</dt><dd>Launcher BoxGiro instalado</dd></dl>
-        <ul class="list">
-          <li>Configurada antes do envio: o seu nome no ecrã, players e ajuda à distância</li>
-          <li>Garantia de 3 anos, com fatura</li>
-          <li>30 dias para devolver</li>
-          <li>Paga na entrega (à cobrança), cartão em até 4 vezes ou Klarna</li>
-        </ul>
-        <div class="cta">
-          <a class="btn p w" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2035%E2%82%AC." data-track="buy_box" data-product="box" data-intent="checkout">Comprar BoxGiro Box · 35€</a>
-          <p class="note">A compra é confirmada consigo por WhatsApp ou pelo telefone 938 183 800.</p>
+    <div class="head"><h2>BoxGiro Box configurada</h2><p class="lead">Chega a casa pronta a ligar à TV. Compre já online ou, se preferir, pague na entrega.</p></div>
+    <div class="offers one">
+      <article class="offer main wide" id="box">
+        <div>
+          <span class="kind">BoxGiro Box</span>
+          <h3>Uma nova experiência, pronta a utilizar.</h3>
+          <p class="sub">Box Android já configurada, com comando.</p>
+          <img src="produto.webp" alt="BoxGiro Box com comando, ligada a uma TV com o ecrã BoxGiro (imagem ilustrativa)" width="1600" height="1120" loading="lazy">
         </div>
-      </article>
-      <article class="offer">
-        <span class="kind">Opção 2 · BoxGiro Launcher</span>
-        <h3>Aproveite a sua Android Box atual.</h3>
-        <p class="sub">Para quem já tem um equipamento compatível.</p>
-        <figure style="margin:18px 0 6px"><div class="tv" style="padding:8px;border-radius:14px"><div class="screen"><img src="ecras/players.jpg" alt="Área Players do launcher BoxGiro" width="1280" height="720" loading="lazy" style="opacity:1;animation:none"></div></div><figcaption class="small" style="margin-top:10px">O mesmo ecrã da BoxGiro Box, na sua box (ecrã real).</figcaption></figure>
-        <div class="price"><strong>18€</strong><span>pagamento único</span></div>
-        <ul class="list">
-          <li>O ambiente BoxGiro completo: seis áreas, jogos, fotos e rádio</li>
-          <li>Player ilimitado e ajuda à distância (RustDesk)</li>
-          <li>Instalação por pen USB, com instruções passo a passo</li>
-          <li>Apoio à instalação por WhatsApp e telefone</li>
-          <li>Android 5.0 ou superior, com comando de setas e OK</li>
-          <li>Validado na box Z18 com Android 12; confirmamos o seu modelo antes do pagamento</li>
-        </ul>
-        <div class="cta">
-          <a class="btn s w" href="#launcher" data-track="offer_launcher" data-product="launcher" data-intent="info">Conhecer o launcher</a>
-          <p class="note">Não funciona em todas as boxes. Verifique a compatibilidade primeiro.</p>
+        <div>
+          <div class="price"><strong>35€</strong><span>box configurada + player ilimitado, com comando</span></div>
+          <dl class="specs"><dt>Processador</dt><dd>Allwinner H618 (4 núcleos)</dd><dt>Sistema</dt><dd>Android 12</dd><dt>Ligações</dt><dd>HDMI e Wi-Fi</dd><dt>Software</dt><dd>Launcher BoxGiro instalado</dd></dl>
+          <ul class="list">
+            <li>Configurada antes do envio: o seu nome no ecrã, players e ajuda à distância</li>
+            <li>Garantia de 3 anos, com fatura</li>
+            <li>30 dias para devolver</li>
+            <li>Compra online com envio grátis por CTT Expresso</li>
+          </ul>
+          <div class="cta">
+            <a class="btn p w xl" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2035%E2%82%AC." data-track="buy_box" data-product="box" data-intent="checkout">Compre aqui agora · 35€</a>
+            <p class="note">Pagamento seguro (Stripe): cartão, MB WAY, Multibanco ou Revolut Pay.</p>
+            <a class="btn s w" href="https://wa.me/351938183800?text=Ol%C3%A1%21%20Quero%20a%20BoxGiro%20Box%20configurada%20%2835%E2%82%AC%29%20com%20pagamento%20na%20entrega%20%28%C3%A0%20cobran%C3%A7a%29." data-track="buy_box_cobranca" data-product="box" data-intent="checkout">Prefiro pagar na entrega (WhatsApp)</a>
+            <p class="note">À cobrança, cartão em até 4 vezes ou Klarna: combinamos consigo pelo WhatsApp ou pelo 938 183 800.</p>
+          </div>
         </div>
       </article>
     </div>
@@ -350,8 +345,37 @@ footer a{color:var(--ink)}
     <div class="who">
       <div><b>Quem quer uma TV mais simples</b><span>Liga, escolhe com as setas e carrega OK. Sem menus escondidos.</span></div>
       <div><b>Casas com várias gerações</b><span>Cada um encontra o que procura: players, jogos, rádio ou as fotos da família.</span></div>
-      <div><b>Quem já tem uma Android Box</b><span>Dá uma vida nova ao equipamento que já tem, por 18€.</span></div>
+      <div><b>Quem já tem uma Android Box</b><span>Dá uma vida nova ao equipamento que já tem, por 7€.</span></div>
       <div><b>Quem gosta de organizar</b><span>Escolhe os players, o principal e o que aparece no ecrã inicial.</span></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 7. ASSISTÊNCIA -->
+<section class="band" id="assistencia">
+  <div class="wrap">
+    <div class="head"><h2>Assistência e instalação</h2><p class="lead">O apoio depende da forma como tem o BoxGiro.</p></div>
+    <div class="help">
+      <div class="panel"><h3>BoxGiro Box</h3><p>Configuramos a box antes do envio: launcher como ecrã principal, nome no ecrã, players e ajuda à distância. Em casa, liga à TV por HDMI e ao Wi-Fi.</p></div>
+      <div class="panel"><h3>Launcher numa box compatível</h3><p>Confirmamos o modelo antes do pagamento. A instalação faz-se por pen USB, com instruções passo a passo e apoio por WhatsApp ou telefone.</p></div>
+      <div class="panel"><h3>Assistência remota</h3><p>Disponível através do RustDesk. A ligação só começa depois de alguém aceitar no ecrã da TV. Pode ficar reservada à família ou ser desligada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONFIANÇA -->
+<section class="band" id="confianca" style="background:var(--g1)">
+  <div class="wrap">
+    <div class="head"><h2>Compre com confiança</h2></div>
+    <div class="trust">
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Garantia de 3 anos</b><span>A garantia legal para bens novos, com fatura.</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>30 dias para devolver</b><span>A contar da entrega da BoxGiro Box. Combinamos a devolução consigo.</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Pagamento</b><span>Online e seguro (cartão, MB WAY, Multibanco ou Revolut Pay) ou na entrega (à cobrança).</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h13v11H1zM14 8h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>Entrega</b><span>Envio para a morada que indicar; o prazo é confirmado na encomenda.</span></div>
+      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Contacto direto</b><span>WhatsApp e telefone 938 183 800. Assistech Portugal, Faro.</span></div>
+      <div><b><svg aria-hidden="true" viewBox="0 0 24 24" ><path d="M3,14v-2a9,9 0 0,1 18,0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Assistência</b><span>Apoio à instalação e ajuda à distância com autorização.</span></div>
     </div>
   </div>
 </section>
@@ -359,13 +383,38 @@ footer a{color:var(--ink)}
 <!-- LAUNCHER: compatibilidade, instalação e download -->
 <section class="band" id="launcher">
   <div class="wrap">
-    <div class="head"><h2>BoxGiro Launcher</h2><p class="lead">O mesmo ambiente da BoxGiro Box, para instalar na Android Box que já tem. Primeiro confirmamos que o seu equipamento é compatível.</p></div>
+    <div class="head"><h2>BoxGiro Launcher</h2><p class="lead">Já tem uma Android Box? Instale o mesmo ambiente da BoxGiro Box por 7€. Primeiro confirmamos que o seu equipamento é compatível; o pagamento é feito pelo WhatsApp.</p></div>
+    <div class="offers one" style="margin-bottom:22px">
+      <article class="offer wide">
+        <div>
+          <span class="kind">BoxGiro Launcher</span>
+          <h3>Aproveite a sua Android Box atual.</h3>
+          <p class="sub">Para quem já tem um equipamento compatível.</p>
+          <figure style="margin:18px 0 6px"><div class="tv" style="padding:8px;border-radius:14px"><div class="screen"><img src="ecras/players.jpg" alt="Área Players do launcher BoxGiro" width="1280" height="720" loading="lazy" style="opacity:1;animation:none"></div></div><figcaption class="small" style="margin-top:10px">O mesmo ecrã da BoxGiro Box, na sua box (ecrã real).</figcaption></figure>
+        </div>
+        <div>
+          <div class="price"><strong>7€</strong><span>pagamento único, pelo WhatsApp</span></div>
+          <ul class="list">
+          <li>O ambiente BoxGiro completo: seis áreas, jogos, fotos e rádio</li>
+          <li>Player ilimitado e ajuda à distância (RustDesk)</li>
+          <li>Instalação por pen USB, com instruções passo a passo</li>
+          <li>Apoio à instalação por WhatsApp e telefone</li>
+          <li>Android 5.0 ou superior, com comando de setas e OK</li>
+          <li>Validado na box Z18 com Android 12; confirmamos o seu modelo antes do pagamento</li>
+        </ul>
+          <div class="cta">
+            <a class="btn s w" href="#compat" data-track="offer_launcher" data-product="launcher" data-intent="info">Verificar compatibilidade</a>
+            <p class="note">Não funciona em todas as boxes. Confirmamos o seu modelo antes do pagamento.</p>
+          </div>
+        </div>
+      </article>
+    </div>
     <div class="lgrid">
       <div class="panel">
         <h3>Como funciona a instalação</h3>
         <ol class="steps">
           <li><p><b>Verifique a compatibilidade</b><span>Diga-nos o modelo e a versão do Android. Respondemos antes de pagar.</span></p></li>
-          <li><p><b>Pague 18€</b><span>Recebe por mensagem um código de download pessoal.</span></p></li>
+          <li><p><b>Pague 7€</b><span>Recebe por mensagem um código de download pessoal.</span></p></li>
           <li><p><b>Instale por pen USB</b><span>Copie o ficheiro para a pen, abra-o na box e escolha BoxGiro como ecrã principal.</span></p></li>
           <li><p><b>Conte com apoio</b><span>Se alguma coisa não correr bem, ajudamos por WhatsApp ou telefone.</span></p></li>
         </ol>
@@ -391,35 +440,8 @@ footer a{color:var(--ink)}
         <label for="cRemote">O comando tem setas e botão OK?</label>
         <select id="cRemote"><option value="sim">Sim</option><option value="nao">Não / só rato aéreo</option></select>
         <p id="compatMsg" role="status"></p>
-        <a class="btn p w" id="compatBtn" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20o%20launcher%20BoxGiro%20(18%E2%82%AC).%20Pode%20confirmar%20a%20compatibilidade%20da%20minha%20box%3F" data-track="compat_whatsapp" data-product="launcher" data-intent="checkout">Confirmar compatibilidade no WhatsApp</a>
+        <a class="btn p w" id="compatBtn" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20o%20launcher%20BoxGiro%20(7%E2%82%AC).%20Pode%20confirmar%20a%20compatibilidade%20da%20minha%20box%3F" data-track="compat_whatsapp" data-product="launcher" data-intent="checkout">Confirmar compatibilidade no WhatsApp</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. ASSISTÊNCIA -->
-<section class="band" id="assistencia" style="background:var(--g1)">
-  <div class="wrap">
-    <div class="head"><h2>Assistência e instalação</h2><p class="lead">O apoio depende da forma como tem o BoxGiro.</p></div>
-    <div class="help">
-      <div class="panel"><h3>BoxGiro Box</h3><p>Configuramos a box antes do envio: launcher como ecrã principal, nome no ecrã, players e ajuda à distância. Em casa, liga à TV por HDMI e ao Wi-Fi.</p></div>
-      <div class="panel"><h3>Launcher numa box compatível</h3><p>Confirmamos o modelo antes do pagamento. A instalação faz-se por pen USB, com instruções passo a passo e apoio por WhatsApp ou telefone.</p></div>
-      <div class="panel"><h3>Assistência remota</h3><p>Disponível através do RustDesk. A ligação só começa depois de alguém aceitar no ecrã da TV. Pode ficar reservada à família ou ser desligada.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 8. CONFIANÇA -->
-<section class="band" id="confianca">
-  <div class="wrap">
-    <div class="head"><h2>Compre com confiança</h2></div>
-    <div class="trust">
-      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Garantia de 3 anos</b><span>A garantia legal para bens novos, com fatura.</span></div>
-      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>30 dias para devolver</b><span>A contar da entrega da BoxGiro Box. Combinamos a devolução consigo.</span></div>
-      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></svg>Pagamento</b><span>Na entrega (à cobrança), cartão em até 4 vezes ou Klarna.</span></div>
-      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h13v11H1zM14 8h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>Entrega</b><span>Envio para a morada que indicar; o prazo é confirmado na encomenda.</span></div>
-      <div><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Contacto direto</b><span>WhatsApp e telefone 938 183 800. Assistech Portugal, Faro.</span></div>
-      <div><b><svg aria-hidden="true" viewBox="0 0 24 24" ><path d="M3,14v-2a9,9 0 0,1 18,0v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M19,14h1a2,2 0 0,1 2,2v3a2,2 0 0,1 -2,2h-1a2,2 0 0,1 -2,-2v-3a2,2 0 0,1 2,-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Assistência</b><span>Apoio à instalação e ajuda à distância com autorização.</span></div>
     </div>
   </div>
 </section>
@@ -429,7 +451,7 @@ footer a{color:var(--ink)}
   <div class="wrap faq">
     <h2 style="margin-bottom:18px">Perguntas frequentes</h2>
     <details><summary>O que é o BoxGiro?</summary><p>É um launcher, o ecrã inicial de uma Android Box, desenvolvido pela Assistech Portugal. Organiza players, jogos, fotos, rádio e pesquisa em seis áreas grandes, fáceis de usar com o comando. Pode tê-lo numa box já configurada ou instalá-lo numa box compatível.</p></details>
-    <details><summary>Qual é a diferença entre a box e o launcher?</summary><p>A BoxGiro Box (35€) é o equipamento com o launcher e o player ilimitado instalados e configurados. O BoxGiro Launcher (18€) é só o software, para instalar numa Android Box que já tenha.</p></details>
+    <details><summary>Qual é a diferença entre a box e o launcher?</summary><p>A BoxGiro Box (35€) é o equipamento com o launcher e o player ilimitado instalados e configurados. O BoxGiro Launcher (7€) é só o software, para instalar numa Android Box que já tenha.</p></details>
     <details><summary>Posso instalar numa box que já tenho?</summary><p>Sim, se for compatível: Android 5.0 ou superior e comando com setas e OK. O launcher foi validado na box Z18 com Android 12. Para outros modelos, confirmamos antes do pagamento.</p></details>
     <details><summary>Como sei se o meu equipamento é compatível?</summary><p>Use a verificação de compatibilidade nesta página ou envie-nos a marca, o modelo e a versão do Android (está nas definições da box, em «Acerca de»). Respondemos antes de qualquer pagamento.</p></details>
     <details><summary>Preciso de conhecimentos técnicos?</summary><p>Na BoxGiro Box, não: chega configurada e só precisa de a ligar à TV e ao Wi-Fi. No launcher, basta copiar um ficheiro para uma pen USB e instalá-lo; enviamos instruções e ajudamos se for preciso.</p></details>
@@ -437,7 +459,7 @@ footer a{color:var(--ink)}
     <details><summary>Como funciona a assistência?</summary><p>Por WhatsApp e telefone (938 183 800). Para problemas na TV, a ajuda à distância através do RustDesk só se liga depois de alguém aceitar no ecrã.</p></details>
     <details><summary>Posso utilizar as aplicações que já tenho instaladas?</summary><p>Sim. Os players instalados aparecem na área Players, e todas as aplicações ficam acessíveis numa lista a partir das Definições do BoxGiro.</p></details>
     <details><summary>E a box da MEO, NOS ou Vodafone?</summary><p>Continua igual. A BoxGiro Box liga-se a outra entrada HDMI da televisão; muda-se entre elas com o botão de entrada (Source ou Input) do comando da TV.</p></details>
-    <details><summary>Como funciona o pagamento e a devolução?</summary><p>Pode pagar na entrega (à cobrança), com cartão em até 4 vezes ou com Klarna. Tem 30 dias, a contar da entrega, para devolver a BoxGiro Box; fale connosco e combinamos a devolução.</p></details>
+    <details><summary>Como funciona o pagamento e a devolução?</summary><p>A BoxGiro Box pode ser paga já online, no botão «Compre aqui agora» (cartão, MB WAY, Multibanco ou Revolut Pay), ou na entrega (à cobrança). Cartão em até 4 vezes ou Klarna: combinamos pelo WhatsApp. O launcher paga-se pelo WhatsApp. Tem 30 dias, a contar da entrega, para devolver a BoxGiro Box; fale connosco e combinamos a devolução.</p></details>
   </div>
 </section>
 
@@ -446,8 +468,8 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <h2>Está na hora de transformar a sua experiência Android.</h2>
     <div class="row">
-      <a class="btn p" href="#box" data-track="final_box" data-product="box" data-intent="info">Quero conhecer a box</a>
-      <a class="btn s" href="#launcher" data-track="final_launcher" data-product="launcher" data-intent="info">Quero instalar o launcher</a>
+      <a class="btn p xl" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2035%E2%82%AC." data-track="final_buy" data-product="box" data-intent="checkout">Compre aqui agora · 35€</a>
+      <a class="btn s" href="#launcher" data-track="final_launcher" data-product="launcher" data-intent="info">Só o launcher · 7€</a>
     </div>
     <div class="rev" style="margin-top:clamp(40px,6vw,72px);text-align:left">
       <div><b style="font-size:19px">Lojas, técnicos e instaladores</b><p>Venda ou instale o BoxGiro: boxes configuradas e condições por quantidade, combinadas consigo.</p></div>
@@ -469,8 +491,8 @@ footer a{color:var(--ink)}
 </footer>
 
 <nav class="mbar" aria-label="Comprar">
-  <a class="btn p" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2035%E2%82%AC." data-track="bar_box" data-product="box" data-intent="checkout">Box · 35€</a>
-  <a class="btn s" href="#launcher" data-track="bar_launcher" data-product="launcher" data-intent="info">Já tenho box</a>
+  <a class="btn p" data-buy="box" href="https://wa.me/351938183800?text=Ol%C3%A1!%20Quero%20comprar%20a%20BoxGiro%20Box%20configurada%20(box%20%2B%20player%20ilimitado)%20por%2035%E2%82%AC." data-track="bar_box" data-product="box" data-intent="checkout">Comprar · 35€</a>
+  <a class="btn s" href="https://wa.me/351938183800?text=Ol%C3%A1%21%20Quero%20a%20BoxGiro%20Box%20configurada%20%2835%E2%82%AC%29%20com%20pagamento%20na%20entrega%20%28%C3%A0%20cobran%C3%A7a%29." data-track="bar_cobranca" data-product="box" data-intent="checkout">Pagar na entrega</a>
 </nav>
 
 <script>
@@ -478,8 +500,8 @@ footer a{color:var(--ink)}
 /* ===== Configuração (preencher quando existir) =====
    checkoutBox / checkoutLauncher: link de pagamento online (Stripe, SumUp, loja). Vazio = a compra segue pelo WhatsApp.
    metaPixel: ID do Meta Pixel (só números). ga4: ID do Google Analytics 4 (G-XXXXXXX). Vazios = nada é carregado. */
-const BG = { checkoutBox: '', checkoutLauncher: '', metaPixel: '', ga4: '' };
-const PRICE = { box: 35, launcher: 18 };
+const BG = { checkoutBox: 'https://buy.stripe.com/cNidR81xqaGLgGagTa4F209', checkoutLauncher: '', metaPixel: '', ga4: '' };
+const PRICE = { box: 35, launcher: 7 };
 const WA = 'https://wa.me/351938183800?text=';
 
 /* ===== Medição ===== */
@@ -555,7 +577,7 @@ const compat = () => {
   else if (v && v !== 'nao-sei') { msg = 'À partida é compatível. Confirmamos o seu modelo antes do pagamento.'; cls = 'ok'; }
   else if (v === 'nao-sei') { msg = 'Sem problema: diga-nos o modelo e ajudamos a encontrar a versão.'; }
   compatMsg.textContent = msg; compatMsg.className = cls;
-  const text = 'Olá! Quero o launcher BoxGiro (18€). Pode confirmar a compatibilidade?\nBox: ' + (model || '(não sei)') + '\nAndroid: ' + (v ? vText : '(não sei)') + '\nComando com setas e OK: ' + (remote === 'sim' ? 'sim' : 'não');
+  const text = 'Olá! Quero o launcher BoxGiro (7€). Pode confirmar a compatibilidade?\nBox: ' + (model || '(não sei)') + '\nAndroid: ' + (v ? vText : '(não sei)') + '\nComando com setas e OK: ' + (remote === 'sim' ? 'sim' : 'não');
   compatBtn.href = BG.checkoutLauncher && cls === 'ok' ? BG.checkoutLauncher : WA + encodeURIComponent(text);
 };
 [cModel, cAndroid, cRemote].forEach(el => el.addEventListener('input', compat));
